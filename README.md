@@ -164,3 +164,19 @@ index from `schema.cypher`. It writes its report to
 python pagerank_neo4j.py --system-trust
 python query_neo4j.py --skip-pagerank   # includes the top_pagerank query
 ```
+
+## Search UI
+
+`app.py` is a minimal Streamlit page for searching the Neo4j video graph. It
+uses the same `.env` credentials as `ingest_neo4j.py`.
+
+```powershell
+pip install -r requirements.txt
+streamlit run app.py   # opens http://localhost:8501
+```
+
+Filter by video ID, category, uploader and view range in the sidebar, and sort
+by views, rating or PageRank. The page shows the number of results and the
+query time, a results table, and bar charts of the top results and of the
+results by category. If exactly one video matches, the page also lists its
+related videos and its Milestone 3 recommendations.
